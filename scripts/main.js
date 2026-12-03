@@ -1,37 +1,30 @@
-// Запускаемся после загрузки DOM
 document.addEventListener('DOMContentLoaded', () => {
   const path = window.location.pathname;
 
-  // Инициализация системы авторизации
   initAuthSystem();
 
-  // Главная — популярные ПК
   if (path === '/') {
     initHomePage();
   }
 
-  // Каталог — игровые / офисные
   if (path === '/products') {
     initProductsPage();
   }
 
-  // Контакты — инициализация карты
   if (path === '/contacts') {
     initContactsPage();
   }
 
-  // Профиль
   if (path === '/profile') {
     initProfilePage();
   }
 
-  // Корзина
   if (path === '/cart') {
     initCartPage();
   }
 });
 
-//  СИСТЕМА АВТОРИЗАЦИИ 
+// авторизация
 
 let currentUser = null;
 
@@ -45,12 +38,10 @@ async function initAuthSystem() {
   const formLogin = document.getElementById('formLogin');
   const formRegister = document.getElementById('formRegister');
 
-  // Проверяем авторизацию при загрузке
   await checkAuth();
 
   if (!authDialog || !regDialog) return;
 
-  // Открытие диалога входа
   if (btnOpenAuth) {
     btnOpenAuth.addEventListener('click', (e) => {
       e.preventDefault();
@@ -62,7 +53,6 @@ async function initAuthSystem() {
     });
   }
 
-  // Переход к регистрации
   if (btnToRegister) {
     btnToRegister.addEventListener('click', () => {
       authDialog.close();
@@ -70,14 +60,12 @@ async function initAuthSystem() {
     });
   }
 
-  // Отмена входа
   if (btnCancelLogin) {
     btnCancelLogin.addEventListener('click', () => {
       authDialog.close();
     });
   }
 
-  // Отмена регистрации
   if (btnCancelRegister) {
     btnCancelRegister.addEventListener('click', () => {
       regDialog.close();
@@ -195,7 +183,6 @@ function showAuthMessage(elementId, message, type) {
   }
 }
 
-//  КАРТА 
 
 function initContactsPage() {
   if (typeof ymaps !== 'undefined') {
@@ -217,7 +204,6 @@ function initContactsPage() {
   }
 }
 
-// ПРОФИЛЬ 
 
 async function initProfilePage() {
   if (!await checkAuth()) {
@@ -245,7 +231,6 @@ async function initProfilePage() {
   }
 }
 
-// КОРЗИНА 
 
 async function initCartPage() {
   if (!await checkAuth()) {
@@ -296,7 +281,6 @@ async function loadCart() {
       </div>
     `;
 
-    // Обработчики удаления
     document.querySelectorAll('.btn-remove').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         const itemId = e.target.getAttribute('data-item-id');
@@ -307,7 +291,6 @@ async function loadCart() {
 
     document.getElementById('btnCheckout')?.addEventListener('click', () => {
       alert('Заказ оформлен! Спасибо за покупку!');
-      // Здесь можно добавить логику оформления заказа
     });
 
   } catch (error) {
@@ -331,7 +314,6 @@ async function removeFromCart(itemId) {
   }
 }
 
-//  ОБЩИЙ ЗАПРОС ТОВАРОВ 
 
 async function fetchProducts() {
   try {
@@ -350,7 +332,6 @@ async function fetchProducts() {
   }
 }
 
-//  ГЛАВНАЯ 
 
 async function initHomePage() {
   const container = document.getElementById('products');
@@ -369,7 +350,6 @@ async function initHomePage() {
   });
 }
 
-// КАТАЛОГ 
 
 async function initProductsPage() {
   const gamingEl = document.getElementById('catalogGaming');
@@ -401,7 +381,6 @@ async function initProductsPage() {
 
   statusEl.textContent = '';
 
-  // Рендерим игровые
   if (gaming.length > 0) {
     gaming.forEach((p) => {
       const card = createProductCard(p);
@@ -411,7 +390,6 @@ async function initProductsPage() {
     gamingEl.textContent = 'Игровых ПК пока нет.';
   }
 
-  // Рендерим офисные
   if (office.length > 0) {
     office.forEach((p) => {
       const card = createProductCard(p);
@@ -427,7 +405,6 @@ function isGamingProduct(product) {
   return name.includes('игров');
 }
 
-// СОЗДАНИЕ КАРТОЧКИ 
 
 function createProductCard(product) {
   const card = document.createElement('article');
@@ -456,7 +433,6 @@ function createProductCard(product) {
     <button class="btn-buy" data-product-id="${product.id}">Купить</button>
   `;
 
-  // Обработчик кнопки "Купить"
   const buyBtn = card.querySelector('.btn-buy');
   buyBtn.addEventListener('click', async () => {
     if (!await checkAuth()) {
